@@ -5,6 +5,7 @@ using DungeonsCrows.Rendering;
 using DungeonsCrows.World;
 using NUnit.Framework;
 using UnityEngine;
+using UnityEditor;
 
 namespace DungeonsCrows.Tests.Editor
 {
@@ -469,6 +470,26 @@ namespace DungeonsCrows.Tests.Editor
                 rig.PresentationOffset);
 
             Object.DestroyImmediate(cameraObject);
+        }
+
+        [Test]
+        public void Cc0ProductionAssets_ImportAsUnityGameObjects()
+        {
+            Assert.IsTrue(
+                Alpha4Cc0AssetBinder.HasImportedHumanoidBase(),
+                "Audited CC0 GLBs are present but did not import as GameObjects. " +
+                "Verify com.unity.cloud.gltfast 6.21.0 resolves in Unity 6000.0.65f1.");
+
+            GameObject man =
+                AssetDatabase.LoadAssetAtPath<GameObject>(
+                    Alpha4Cc0AssetBinder.ManPath);
+
+            GameObject ranger =
+                AssetDatabase.LoadAssetAtPath<GameObject>(
+                    Alpha4Cc0AssetBinder.RangerPath);
+
+            Assert.IsNotNull(man);
+            Assert.IsNotNull(ranger);
         }
 
         [Test]
