@@ -38,6 +38,7 @@ expected_packages = {
     "com.unity.test-framework": "1.4.6",
     "com.unity.inputsystem": "1.17.0",
     "com.unity.netcode.gameobjects": "2.7.0",
+    "com.unity.cloud.gltfast": "6.21.0",
 }
 for package, version in expected_packages.items():
     require(
@@ -281,6 +282,26 @@ require(
     and "invokeFx" in builder,
     "Scene builder does not wire Invoke crowfire VFX",
 )
+require(
+    "Alpha4Cc0AssetBinder.TryUpgradePlayer" in builder
+    and "Alpha4Cc0AssetBinder.UpgradeEnemyProxies" in builder,
+    "Scene builder does not bind audited CC0 production bases",
+)
+
+cc0_binder = text(
+    "UnityProject/Assets/Crows/Editor/Alpha4Cc0AssetBinder.cs"
+)
+for token in (
+    "HasImportedHumanoidBase",
+    "AssetDatabase.ImportAsset",
+    "TryUpgradePlayer",
+    "UpgradeEnemyProxies",
+    "Procedural Alpha 4 visuals remain active",
+):
+    require(
+        token in cc0_binder,
+        f"CC0 asset binder missing: {token}",
+    )
 
 landscape = text(
     "UnityProject/Assets/Crows/Scripts/World/MorphicLandscapeController.cs"
@@ -323,6 +344,7 @@ for test_name in (
     "CanonicalPresentationDelta_DerivesOnlyCommittedChanges",
     "ChapterEnemyPresenter_SelectsCanonicalChapterEnemy",
     "Alpha4Protocol_RequiresCrowEssenceAndInvoke",
+    "Cc0ProductionAssets_ImportAsUnityGameObjects",
 ):
     require(test_name in tests, f"Missing Alpha 4 regression test: {test_name}")
 
