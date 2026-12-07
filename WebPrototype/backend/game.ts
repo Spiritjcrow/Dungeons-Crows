@@ -1,5 +1,6 @@
 export type ActionType = 'attack' | 'defend' | 'interact' | 'speak' | 'invoke';
 export type CampaignStatus = 'active' | 'victory' | 'defeat';
+export type FlightPermit = 'grounded' | 'licensed';
 
 export type Combatant = {
   id: string;
@@ -8,6 +9,14 @@ export type Combatant = {
   maxHp: number;
   essence: number;
   maxEssence: number;
+  cawforgeCoins: number;
+  ownedItemIds: string[];
+  equippedItemIds: string[];
+  wingsUnlocked: boolean;
+  flightPermit: FlightPermit;
+  flightReputation: number;
+  isFlying: boolean;
+  airspaceViolations: number;
   defense: number;
   isEnemy: boolean;
   defendingUntilTurn?: number;
@@ -78,6 +87,14 @@ function enemyFor(chapter: number): Combatant {
     maxHp: e.hp,
     essence: 0,
     maxEssence: 0,
+    cawforgeCoins: 0,
+    ownedItemIds: [],
+    equippedItemIds: [],
+    wingsUnlocked: false,
+    flightPermit: 'grounded',
+    flightReputation: 0,
+    isFlying: false,
+    airspaceViolations: 0,
     defense: e.defense,
     isEnemy: true,
   };
@@ -91,6 +108,17 @@ function objectiveComplete(session: GameSession): boolean {
 
 function addRelic(session: GameSession, relic: string) {
   if (!session.relics.includes(relic)) session.relics.push(relic);
+}
+
+function awardCoinsToLiving(session: GameSession, amount: number) {
+  session.party.forEach(member => {
+    if (member.hp > 0) {
+      member.cawforgeCoins = Math.max(
+        0,
+        Math.floor(member.cawforgeCoins || 0) + amount
+      );
+    }
+  });
 }
 
 function nextLivingActor(session: GameSession, currentActorId: string): string {
@@ -116,6 +144,7 @@ function advanceCampaign(session: GameSession, result: string): string {
     session.chapter = 2;
     session.enemy = enemyFor(2);
     session.score += 150;
+    awardCoinsToLiving(session, 25);
     healBetweenChapters(session);
     session.activeActorId = session.party.find(member => member.hp > 0)?.id || '';
     session.log.push({
@@ -130,6 +159,7 @@ function advanceCampaign(session: GameSession, result: string): string {
     session.chapter = 3;
     session.enemy = enemyFor(3);
     session.score += 250;
+    awardCoinsToLiving(session, 50);
     healBetweenChapters(session);
     session.activeActorId = session.party.find(member => member.hp > 0)?.id || '';
     session.log.push({
@@ -143,6 +173,7 @@ function advanceCampaign(session: GameSession, result: string): string {
   session.campaignStatus = 'victory';
   session.activeActorId = '';
   session.score += 750;
+  awardCoinsToLiving(session, 100);
   session.log.push({
     turn: session.turnNumber,
     kind: 'system',
@@ -188,12 +219,36 @@ export function migrateSessionState(input: GameSession): GameSession {
       ? Math.max(0, Math.min(maxEssence, Number(member.essence)))
       : maxEssence;
 
+    const cawforgeCoins = Number.isFinite(member.cawforgeCoins)
+      ? Math.max(0, Math.floor(Number(member.cawforgeCoins)))
+      : 0;
+    const ownedItemIds = Array.isArray(member.ownedItemIds)
+      ? [...member.ownedItemIds]
+      : ['starter-iron-feathers'];
+    const equippedItemIds = Array.isArray(member.equippedItemIds)
+      ? [...member.equippedItemIds]
+      : ['starter-iron-feathers'];
+    const flightPermit =
+      member.flightPermit === 'licensed' ? 'licensed' : 'grounded';
+
     return {
       ...member,
       maxHp,
       hp: Math.min(maxHp, Math.max(0, member.hp ?? maxHp) + migrationHeal),
       essence,
       maxEssence,
+      cawforgeCoins,
+      ownedItemIds,
+      equippedItemIds,
+      wingsUnlocked: Boolean(member.wingsUnlocked),
+      flightPermit,
+      flightReputation: Number.isFinite(member.flightReputation)
+        ? Math.max(0, Math.floor(Number(member.flightReputation)))
+        : 0,
+      isFlying: Boolean(member.isFlying),
+      airspaceViolations: Number.isFinite(member.airspaceViolations)
+        ? Math.max(0, Math.floor(Number(member.airspaceViolations)))
+        : 0,
       defense: member.defense || 10,
     };
   });
@@ -205,6 +260,14 @@ export function migrateSessionState(input: GameSession): GameSession {
       ...next.enemy,
       essence: 0,
       maxEssence: 0,
+      cawforgeCoins: 0,
+      ownedItemIds: [],
+      equippedItemIds: [],
+      wingsUnlocked: false,
+      flightPermit: 'grounded',
+      flightReputation: 0,
+      isFlying: false,
+      airspaceViolations: 0,
     };
   }
 
@@ -248,6 +311,14 @@ export function createSessionState(
       maxHp: 20,
       essence: 4,
       maxEssence: 4,
+      cawforgeCoins: 0,
+      ownedItemIds: ['starter-iron-feathers'],
+      equippedItemIds: ['starter-iron-feathers'],
+      wingsUnlocked: false,
+      flightPermit: 'grounded',
+      flightReputation: 0,
+      isFlying: false,
+      airspaceViolations: 0,
       defense: 10,
       isEnemy: false,
     }],
