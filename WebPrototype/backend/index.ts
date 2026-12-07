@@ -3,6 +3,21 @@ import { resolveTurn, type ActionType } from './game';
 import { narrate } from './narrator';
 import { protocolDescriptor, withProtocol } from './protocol';
 import {
+  equipStoreItem,
+  purchaseStoreItem,
+  storeCatalog,
+} from './store';
+import {
+  beginFlight,
+  interceptRestrictedFlyer,
+  landFlight,
+  listFlightZones,
+} from './flight';
+import {
+  relayVoiceSignal,
+  voiceCapabilities,
+} from './voice';
+import {
   createSession,
   joinSession,
   loadSession,
@@ -134,6 +149,188 @@ export const handler = router({
             ? err.message
             : 'The turn could not be resolved.',
           500
+        );
+      }
+    },
+  ],
+  'GET /api/store/season-1': [
+    async () => json(withProtocol({ items: storeCatalog() })),
+  ],
+  'POST /api/sessions/:code/store/purchase': [
+    async ({ params, body }) => {
+      try {
+        const stored = await loadSession(params.code || '');
+        if (!stored) return error('No hunt exists under that session code.', 404);
+        const data = bodyObject(body);
+        const result = purchaseStoreItem(
+          stored.session,
+          String(data.actorId || ''),
+          String(data.itemId || '')
+        );
+        await saveSession(stored.id, result.session);
+        const connectionId = data.connectionId
+          ? String(data.connectionId)
+          : undefined;
+        await notifySubscribers(
+          'game-session',
+          result.session.code,
+          result.session,
+          connectionId
+        );
+        return json(withProtocol(result));
+      } catch (err) {
+        return error(
+          err instanceof Error ? err.message : 'Store purchase failed.',
+          400
+        );
+      }
+    },
+  ],
+  'POST /api/sessions/:code/store/equip': [
+    async ({ params, body }) => {
+      try {
+        const stored = await loadSession(params.code || '');
+        if (!stored) return error('No hunt exists under that session code.', 404);
+        const data = bodyObject(body);
+        const result = equipStoreItem(
+          stored.session,
+          String(data.actorId || ''),
+          String(data.itemId || '')
+        );
+        await saveSession(stored.id, result.session);
+        const connectionId = data.connectionId
+          ? String(data.connectionId)
+          : undefined;
+        await notifySubscribers(
+          'game-session',
+          result.session.code,
+          result.session,
+          connectionId
+        );
+        return json(withProtocol(result));
+      } catch (err) {
+        return error(
+          err instanceof Error ? err.message : 'Store equip failed.',
+          400
+        );
+      }
+    },
+  ],
+  'GET /api/flight/zones': [
+    async () => json(withProtocol({ zones: listFlightZones() })),
+  ],
+  'POST /api/sessions/:code/flight/begin': [
+    async ({ params, body }) => {
+      try {
+        const stored = await loadSession(params.code || '');
+        if (!stored) return error('No hunt exists under that session code.', 404);
+        const data = bodyObject(body);
+        const result = beginFlight(
+          stored.session,
+          String(data.actorId || ''),
+          String(data.zoneId || ''),
+          Boolean(data.riskRestrictedEntry)
+        );
+        await saveSession(stored.id, result.session);
+        const connectionId = data.connectionId
+          ? String(data.connectionId)
+          : undefined;
+        await notifySubscribers(
+          'game-session',
+          result.session.code,
+          result.session,
+          connectionId
+        );
+        return json(withProtocol(result));
+      } catch (err) {
+        return error(
+          err instanceof Error ? err.message : 'Flight entry failed.',
+          400
+        );
+      }
+    },
+  ],
+  'POST /api/sessions/:code/flight/land': [
+    async ({ params, body }) => {
+      try {
+        const stored = await loadSession(params.code || '');
+        if (!stored) return error('No hunt exists under that session code.', 404);
+        const data = bodyObject(body);
+        const result = landFlight(
+          stored.session,
+          String(data.actorId || '')
+        );
+        await saveSession(stored.id, result.session);
+        const connectionId = data.connectionId
+          ? String(data.connectionId)
+          : undefined;
+        await notifySubscribers(
+          'game-session',
+          result.session.code,
+          result.session,
+          connectionId
+        );
+        return json(withProtocol(result));
+      } catch (err) {
+        return error(
+          err instanceof Error ? err.message : 'Landing failed.',
+          400
+        );
+      }
+    },
+  ],
+  'POST /api/sessions/:code/flight/intercept': [
+    async ({ params, body }) => {
+      try {
+        const stored = await loadSession(params.code || '');
+        if (!stored) return error('No hunt exists under that session code.', 404);
+        const data = bodyObject(body);
+        const result = interceptRestrictedFlyer(
+          stored.session,
+          String(data.interceptorId || ''),
+          String(data.targetId || '')
+        );
+        await saveSession(stored.id, result.session);
+        const connectionId = data.connectionId
+          ? String(data.connectionId)
+          : undefined;
+        await notifySubscribers(
+          'game-session',
+          result.session.code,
+          result.session,
+          connectionId
+        );
+        return json(withProtocol(result));
+      } catch (err) {
+        return error(
+          err instanceof Error ? err.message : 'Interception failed.',
+          400
+        );
+      }
+    },
+  ],
+  'GET /api/voice/capabilities': [
+    async () => json(withProtocol(voiceCapabilities())),
+  ],
+  'POST /api/sessions/:code/voice/signal': [
+    async ({ params, body }) => {
+      try {
+        const stored = await loadSession(params.code || '');
+        if (!stored) return error('No hunt exists under that session code.', 404);
+        const data = bodyObject(body);
+        const result = await relayVoiceSignal(
+          stored.session,
+          String(data.connectionId || ''),
+          String(data.playerId || ''),
+          String(data.kind || ''),
+          data.targetPlayerId ? String(data.targetPlayerId) : undefined,
+          data.signal
+        );
+        return json(withProtocol(result));
+      } catch (err) {
+        return error(
+          err instanceof Error ? err.message : 'Voice signaling failed.',
+          400
         );
       }
     },
