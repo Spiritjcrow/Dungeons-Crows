@@ -4,6 +4,8 @@ on:
   pull_request:
     paths:
       - 'WebPrototype/backend/**'
+      - 'WebPrototype/src/**'
+      - 'WebPrototype/tests/**'
       - 'UnityProject/Packages/**'
       - 'UnityProject/ProjectSettings/ProjectVersion.txt'
       - 'UnityProject/Assets/Crows/Scripts/**'
@@ -11,6 +13,7 @@ on:
       - 'UnityProject/Assets/Crows/Tests/**'
       - 'scripts/check_protocol_contract.py'
       - 'scripts/check_unity_alpha4_contract.py'
+      - 'scripts/check_season1_meta_contract.py'
       - '.github/workflows/protocol-contract.yml'
   push:
     branches:
@@ -36,3 +39,5 @@ jobs:
         run: python3 scripts/check_protocol_contract.py
       - name: Verify Alpha 4 Unity static contract
         run: python3 scripts/check_unity_alpha4_contract.py
+      - name: Verify Season 1 meta systems
+        run: python3 scripts/check_season1_meta_contract.py
