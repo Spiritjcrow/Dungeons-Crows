@@ -29,15 +29,30 @@ export function VoiceChatPanel({
       return;
     }
 
+    const isTypingTarget = (target: EventTarget | null) => {
+      const element = target as HTMLElement | null;
+      return Boolean(
+        element?.closest(
+          'input, textarea, select, [contenteditable="true"]'
+        )
+      );
+    };
+
     const down = (event: KeyboardEvent) => {
-      if (event.code === 'KeyT') {
+      if (
+        event.code === 'KeyT' &&
+        !isTypingTarget(event.target)
+      ) {
         event.preventDefault();
         voice.setTalking(true);
       }
     };
 
     const up = (event: KeyboardEvent) => {
-      if (event.code === 'KeyT') {
+      if (
+        event.code === 'KeyT' &&
+        !isTypingTarget(event.target)
+      ) {
         event.preventDefault();
         voice.setTalking(false);
       }
