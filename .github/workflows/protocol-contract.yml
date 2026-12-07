@@ -14,6 +14,8 @@ on:
       - 'scripts/check_protocol_contract.py'
       - 'scripts/check_unity_alpha4_contract.py'
       - 'scripts/check_season1_meta_contract.py'
+      - 'scripts/check_zero_cost_assets.py'
+      - 'UnityProject/Assets/Crows/ThirdParty/CC0/**'
       - '.github/workflows/protocol-contract.yml'
   push:
     branches:
@@ -41,3 +43,5 @@ jobs:
         run: python3 scripts/check_unity_alpha4_contract.py
       - name: Verify Season 1 meta systems
         run: python3 scripts/check_season1_meta_contract.py
+      - name: Verify zero-cost CC0 asset integrity
+        run: python3 scripts/check_zero_cost_assets.py
