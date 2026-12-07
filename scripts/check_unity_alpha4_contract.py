@@ -90,6 +90,25 @@ require(
     '"invoke"' in protocol,
     "Unity protocol action vocabulary is missing Invoke",
 )
+for field in (
+    "cawforgeCoins",
+    "ownedItemIds",
+    "equippedItemIds",
+    "wingsUnlocked",
+    "flightPermit",
+    "flightReputation",
+    "isFlying",
+    "currentFlightZoneId",
+    "airspaceViolations",
+):
+    require(
+        field in protocol,
+        f"Unity CombatantDto missing Season 1 meta field: {field}",
+    )
+require(
+    "public string[] metaActions;" in protocol,
+    "Unity protocol descriptor missing metaActions",
+)
 
 hud = text("UnityProject/Assets/Crows/Scripts/UI/Alpha4HudController.cs")
 for token in ("digit1Key", "digit2Key", "digit3Key", "digit4Key", "digit5Key"):
