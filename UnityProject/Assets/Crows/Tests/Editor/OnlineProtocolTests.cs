@@ -36,8 +36,9 @@ namespace DungeonsCrows.Tests.Editor
                 "\"partySize\":4,\"chronicleEntries\":40}," +
                 "\"chapters\":[1,2,3]," +
                 "\"campaignStatuses\":[\"active\",\"victory\",\"defeat\"]," +
-                "\"combatantFields\":[\"id\",\"name\",\"hp\",\"maxHp\",\"essence\",\"maxEssence\",\"defense\",\"isEnemy\",\"defendingUntilTurn\"]," +
-                "\"turnResponseFields\":[\"session\",\"narration\",\"diceRolls\",\"resolvedActionType\"]}";
+                "\"combatantFields\":[\"id\",\"name\",\"hp\",\"maxHp\",\"essence\",\"maxEssence\",\"cawforgeCoins\",\"ownedItemIds\",\"equippedItemIds\",\"wingsUnlocked\",\"flightPermit\",\"flightReputation\",\"isFlying\",\"currentFlightZoneId\",\"airspaceViolations\",\"defense\",\"isEnemy\",\"defendingUntilTurn\"]," +
+                "\"turnResponseFields\":[\"session\",\"narration\",\"diceRolls\",\"resolvedActionType\"]," +
+                "\"metaActions\":[\"store.purchase\",\"store.equip\",\"flight.begin\",\"flight.land\",\"flight.intercept\",\"voice.signal\"]}";
 
             ProtocolDescriptor descriptor =
                 JsonUtility.FromJson<ProtocolDescriptor>(json);
@@ -67,6 +68,18 @@ namespace DungeonsCrows.Tests.Editor
             CollectionAssert.Contains(
                 descriptor.turnResponseFields,
                 "resolvedActionType");
+            CollectionAssert.Contains(
+                descriptor.combatantFields,
+                "cawforgeCoins");
+            CollectionAssert.Contains(
+                descriptor.combatantFields,
+                "flightPermit");
+            CollectionAssert.Contains(
+                descriptor.metaActions,
+                "store.purchase");
+            CollectionAssert.Contains(
+                descriptor.metaActions,
+                "voice.signal");
             Assert.AreEqual(
                 240,
                 descriptor.limits.freeformText);
@@ -88,6 +101,15 @@ namespace DungeonsCrows.Tests.Editor
                 "\"maxHp\":20," +
                 "\"essence\":2," +
                 "\"maxEssence\":4," +
+                "\"cawforgeCoins\":75," +
+                "\"ownedItemIds\":[\"starter-iron-feathers\"]," +
+                "\"equippedItemIds\":[\"starter-iron-feathers\"]," +
+                "\"wingsUnlocked\":true," +
+                "\"flightPermit\":\"licensed\"," +
+                "\"flightReputation\":25," +
+                "\"isFlying\":true," +
+                "\"currentFlightZoneId\":\"rookery-skies\"," +
+                "\"airspaceViolations\":0," +
                 "\"defense\":10," +
                 "\"isEnemy\":false}]," +
                 "\"enemy\":{" +
@@ -132,6 +154,17 @@ namespace DungeonsCrows.Tests.Editor
             Assert.AreEqual(
                 0,
                 envelope.session.enemy.essence);
+            Assert.AreEqual(
+                75,
+                envelope.session.party[0].cawforgeCoins);
+            Assert.IsTrue(
+                envelope.session.party[0].wingsUnlocked);
+            Assert.AreEqual(
+                "licensed",
+                envelope.session.party[0].flightPermit);
+            Assert.AreEqual(
+                "rookery-skies",
+                envelope.session.party[0].currentFlightZoneId);
             Assert.AreEqual(
                 "Bone Rook",
                 envelope.session.enemy.name);
