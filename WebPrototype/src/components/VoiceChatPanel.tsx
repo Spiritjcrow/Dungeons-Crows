@@ -1,6 +1,5 @@
 import {
   Headphones,
-  HeadphonesIcon,
   Mic,
   MicOff,
   Radio,
@@ -141,7 +140,7 @@ export function VoiceChatPanel({
                 )
               }
             >
-              <HeadphonesIcon size={14} />
+              <Radio size={14} />
               {voice.pushToTalk
                 ? 'PTT: Hold T'
                 : 'Open Mic'}
