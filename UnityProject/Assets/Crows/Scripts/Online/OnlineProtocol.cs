@@ -53,6 +53,7 @@ namespace DungeonsCrows.Online
         public string[] combatantFields;
         public string[] sessionFields;
         public string[] turnResponseFields;
+        public string[] metaActions;
     }
 
     [Serializable]
@@ -64,6 +65,15 @@ namespace DungeonsCrows.Online
         public int maxHp;
         public int essence;
         public int maxEssence;
+        public int cawforgeCoins;
+        public string[] ownedItemIds;
+        public string[] equippedItemIds;
+        public bool wingsUnlocked;
+        public string flightPermit;
+        public int flightReputation;
+        public bool isFlying;
+        public string currentFlightZoneId;
+        public int airspaceViolations;
         public int defense;
         public bool isEnemy;
         public int defendingUntilTurn;
