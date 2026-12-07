@@ -16,6 +16,7 @@ export type Combatant = {
   flightPermit: FlightPermit;
   flightReputation: number;
   isFlying: boolean;
+  currentFlightZoneId: string;
   airspaceViolations: number;
   defense: number;
   isEnemy: boolean;
@@ -94,6 +95,7 @@ function enemyFor(chapter: number): Combatant {
     flightPermit: 'grounded',
     flightReputation: 0,
     isFlying: false,
+    currentFlightZoneId: '',
     airspaceViolations: 0,
     defense: e.defense,
     isEnemy: true,
@@ -145,6 +147,13 @@ function advanceCampaign(session: GameSession, result: string): string {
     session.enemy = enemyFor(2);
     session.score += 150;
     awardCoinsToLiving(session, 25);
+    session.party.forEach(member => {
+      if (member.hp > 0) {
+        member.wingsUnlocked = true;
+        member.flightPermit = 'licensed';
+        member.flightReputation = Math.max(member.flightReputation || 0, 25);
+      }
+    });
     healBetweenChapters(session);
     session.activeActorId = session.party.find(member => member.hp > 0)?.id || '';
     session.log.push({
@@ -246,6 +255,10 @@ export function migrateSessionState(input: GameSession): GameSession {
         ? Math.max(0, Math.floor(Number(member.flightReputation)))
         : 0,
       isFlying: Boolean(member.isFlying),
+      currentFlightZoneId:
+        typeof member.currentFlightZoneId === 'string'
+          ? member.currentFlightZoneId
+          : '',
       airspaceViolations: Number.isFinite(member.airspaceViolations)
         ? Math.max(0, Math.floor(Number(member.airspaceViolations)))
         : 0,
@@ -267,6 +280,7 @@ export function migrateSessionState(input: GameSession): GameSession {
       flightPermit: 'grounded',
       flightReputation: 0,
       isFlying: false,
+      currentFlightZoneId: '',
       airspaceViolations: 0,
     };
   }
@@ -318,6 +332,7 @@ export function createSessionState(
       flightPermit: 'grounded',
       flightReputation: 0,
       isFlying: false,
+      currentFlightZoneId: '',
       airspaceViolations: 0,
       defense: 10,
       isEnemy: false,
