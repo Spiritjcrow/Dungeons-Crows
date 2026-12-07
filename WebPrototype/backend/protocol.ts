@@ -14,6 +14,9 @@ export const protocolDescriptor = {
   campaignStatuses: ['active', 'victory', 'defeat'],
   combatantFields: [
     'id', 'name', 'hp', 'maxHp', 'essence', 'maxEssence',
+    'cawforgeCoins', 'ownedItemIds', 'equippedItemIds',
+    'wingsUnlocked', 'flightPermit', 'flightReputation', 'isFlying',
+    'currentFlightZoneId', 'airspaceViolations',
     'defense', 'isEnemy', 'defendingUntilTurn'
   ],
   sessionFields: [
@@ -23,6 +26,11 @@ export const protocolDescriptor = {
   ],
   turnResponseFields: [
     'session', 'narration', 'diceRolls', 'resolvedActionType'
+  ],
+  metaActions: [
+    'store.purchase', 'store.equip',
+    'flight.begin', 'flight.land', 'flight.intercept',
+    'voice.signal'
   ],
 } as const;
 
