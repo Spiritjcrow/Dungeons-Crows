@@ -252,7 +252,6 @@ export function usePartyVoiceChat(
             audio =
               document.createElement('audio');
             audio.autoplay = true;
-            audio.playsInline = true;
             audio.dataset.voicePeer =
               remotePlayerId;
             audio.style.display = 'none';
