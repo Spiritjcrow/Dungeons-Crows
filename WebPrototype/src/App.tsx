@@ -4,6 +4,9 @@ import { ActionPanel } from './components/ActionPanel';
 import { Chronicle } from './components/Chronicle';
 import { CryptBoard } from './components/CryptBoard';
 import { PartyPanel } from './components/PartyPanel';
+import { StorePanel } from './components/StorePanel';
+import { FlightPanel } from './components/FlightPanel';
+import { VoiceChatPanel } from './components/VoiceChatPanel';
 import { chapterTitle } from './gameTypes';
 import { useGameSession } from './useGameSession';
 
@@ -79,6 +82,32 @@ function App() {
         <CryptBoard session={game.session} playerId={game.playerId} />
         <ActionPanel session={game.session} playerId={game.playerId} busy={game.busy} error={game.error} onAction={game.submitTurn} />
         <Chronicle session={game.session} />
+      </section>
+
+      <section className="meta-grid">
+        <StorePanel
+          session={game.session}
+          playerId={game.playerId}
+          items={game.storeItems}
+          busy={game.busy}
+          onPurchase={game.purchaseItem}
+          onEquip={game.equipItem}
+        />
+
+        <FlightPanel
+          session={game.session}
+          playerId={game.playerId}
+          zones={game.flightZones}
+          busy={game.busy}
+          onBegin={game.beginFlight}
+          onLand={game.landFlight}
+          onIntercept={game.interceptFlyer}
+        />
+
+        <VoiceChatPanel
+          sessionCode={game.session.code}
+          playerId={game.playerId}
+        />
       </section>
     </main>
   );
