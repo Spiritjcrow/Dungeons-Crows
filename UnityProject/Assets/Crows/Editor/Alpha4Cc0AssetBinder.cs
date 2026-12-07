@@ -363,6 +363,17 @@ namespace DungeonsCrows.EditorTools
 
         private static GameObject LoadPrefab(string path)
         {
+            GameObject imported =
+                AssetDatabase.LoadAssetAtPath<GameObject>(
+                    path);
+
+            if (imported != null)
+                return imported;
+
+            AssetDatabase.ImportAsset(
+                path,
+                ImportAssetOptions.ForceUpdate);
+
             return AssetDatabase.LoadAssetAtPath<GameObject>(
                 path);
         }
