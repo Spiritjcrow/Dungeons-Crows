@@ -106,6 +106,8 @@ namespace DungeonsCrows.EditorTools
             CreateTorch(new Vector3(9f, 2.5f, 9f));
 
             GameObject player = CreatePlayer();
+            bool cc0PlayerBase =
+                Alpha4Cc0AssetBinder.TryUpgradePlayer(player);
             ProceduralActorMotion playerMotion =
                 player.GetComponentInChildren<ProceduralActorMotion>();
             GameObject head = CreateFirstPersonAnchor(player);
@@ -115,6 +117,9 @@ namespace DungeonsCrows.EditorTools
                     boneRookMat,
                     blackRookMat,
                     out Transform initialEnemyImpact);
+            int cc0EnemyBases =
+                Alpha4Cc0AssetBinder.UpgradeEnemyProxies(
+                    enemyPresenter);
             CrowFlockController crowFlock =
                 CreateCrowFlock(
                     crowMat,
@@ -262,7 +267,11 @@ namespace DungeonsCrows.EditorTools
                 " | WASD/gamepad move · Shift sprint · Space jump · V first/third person · " +
                 "online Create/Join + canonical Attack/Defend/Rite/Speak HUD + " +
                 "chapter enemies + procedural motion fallback + state-driven VFX/camera + " +
-                "architecture and walkable landscape morphs.");
+                "architecture and walkable landscape morphs. CC0 imported bases: player=" +
+                cc0PlayerBase +
+                ", enemies=" +
+                cc0EnemyBases +
+                "/3.");
         }
 
         private static void ConfigureAtmosphere()
