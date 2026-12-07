@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { api, ws } from '@appdeploy/client';
 
 type VoiceStatus =
@@ -433,6 +433,58 @@ export function usePartyVoiceChat(
     stop,
     syncLocalTrack,
   ]);
+
+  useEffect(() => {
+    return () => {
+      const connection = connectionRef.current;
+      const connectionId = connectionIdRef.current;
+
+      if (connection && connectionId && sessionCode) {
+        void api.post(
+          '/api/sessions/' +
+            sessionCode +
+            '/voice/signal',
+          {
+            connectionId,
+            playerId,
+            kind: 'leave',
+          }
+        ).catch(() => undefined);
+
+        void api.post(
+          '/api/subscriptions/remove',
+          {
+            entity_type: 'voice-session',
+            entity_id: sessionCode,
+            connection_id: connectionId,
+          }
+        ).catch(() => undefined);
+      }
+
+      for (const peer of peersRef.current.values())
+        peer.close();
+      peersRef.current.clear();
+
+      for (const audio of audioRef.current.values()) {
+        audio.pause();
+        audio.srcObject = null;
+        audio.remove();
+      }
+      audioRef.current.clear();
+
+      streamRef.current
+        ?.getTracks()
+        .forEach(track => track.stop());
+
+      streamRef.current = null;
+
+      if (connection)
+        connection.disconnect();
+
+      connectionRef.current = null;
+      connectionIdRef.current = '';
+    };
+  }, [sessionCode, playerId]);
 
   return {
     status,
