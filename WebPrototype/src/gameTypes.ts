@@ -1,5 +1,18 @@
-export type ActionType = 'attack' | 'defend' | 'interact' | 'invoke' | 'speak';
-export type CampaignStatus = 'active' | 'victory' | 'defeat';
+export type ActionType =
+  | 'attack'
+  | 'defend'
+  | 'interact'
+  | 'invoke'
+  | 'speak';
+
+export type CampaignStatus =
+  | 'active'
+  | 'victory'
+  | 'defeat';
+
+export type FlightPermit =
+  | 'grounded'
+  | 'licensed';
 
 export type Combatant = {
   id: string;
@@ -8,6 +21,15 @@ export type Combatant = {
   maxHp: number;
   essence: number;
   maxEssence: number;
+  cawforgeCoins: number;
+  ownedItemIds: string[];
+  equippedItemIds: string[];
+  wingsUnlocked: boolean;
+  flightPermit: FlightPermit;
+  flightReputation: number;
+  isFlying: boolean;
+  currentFlightZoneId: string;
+  airspaceViolations: number;
   defense: number;
   isEnemy: boolean;
   defendingUntilTurn?: number;
@@ -38,6 +60,36 @@ export type GameSession = {
   log: LogEntry[];
 };
 
+export type StoreCategory =
+  | 'armor'
+  | 'cloak'
+  | 'wings'
+  | 'emote'
+  | 'weapon'
+  | 'companion'
+  | 'banner'
+  | 'mount';
+
+export type StoreItem = {
+  id: string;
+  season: 1;
+  name: string;
+  category: StoreCategory;
+  rarity: 'common' | 'rare' | 'epic' | 'legendary';
+  acquisition: 'starter' | 'cawforge' | 'premium-preview';
+  cawforgePrice: number | null;
+  gameplayStatImpact: false;
+  description: string;
+};
+
+export type FlightZone = {
+  id: string;
+  name: string;
+  restricted: boolean;
+  minimumReputation: number;
+  description: string;
+};
+
 export function chapterTitle(chapter: number): string {
   if (chapter === 2) return 'The Bone Rookery';
   if (chapter === 3) return 'The Black Rook';
@@ -46,8 +98,22 @@ export function chapterTitle(chapter: number): string {
 
 export function objectiveFor(session: GameSession) {
   if (session.chapter === 2)
-    return { id: 'rookery', label: 'Cleanse Rookery', complete: session.rookeryPurified };
+    return {
+      id: 'rookery',
+      label: 'Cleanse Rookery',
+      complete: session.rookeryPurified,
+    };
+
   if (session.chapter === 3)
-    return { id: 'crown', label: 'Break Crown', complete: session.crownBroken };
-  return { id: 'altar', label: 'Awaken Altar', complete: session.altarOpened };
+    return {
+      id: 'crown',
+      label: 'Break Crown',
+      complete: session.crownBroken,
+    };
+
+  return {
+    id: 'altar',
+    label: 'Awaken Altar',
+    complete: session.altarOpened,
+  };
 }
