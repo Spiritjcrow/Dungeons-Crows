@@ -1,0 +1,28 @@
+{
+  "build": "DungeonsAndCrows_Alpha8_ChapterOne_MasterMerge",
+  "version": "0.8.0",
+  "status": "source-integrated-and-portable-playtest-created",
+  "verified": {
+    "inherited_unit_tests": true,
+    "chapter_one_state_machine_tests": true,
+    "master_merge_state_tests": true,
+    "selma_conductor_privacy_tests": true,
+    "portable_javascript_syntax_check": true,
+    "react_jsx_typescript_parser_check": true,
+    "portable_contains_live_canvas_combat": true,
+    "portable_menu_routes_are_wired": true,
+    "save_continue_flow_present": true
+  },
+  "environment_limitations": {
+    "headless_chromium_runtime_check": "environment Chromium process did not terminate cleanly; not counted as a pass",
+    "vite_production_bundle": "not run because project dependencies are not installed in this container"
+  },
+  "not_claimed": [
+    "cross-device Master Merge transport",
+    "production MMO server deployment",
+    "embedded ChatGPT Live/Sol voice runtime",
+    "native APK/IPA/DMG/EXE packaging",
+    "final AAA 3D art or animation",
+    "generated soundtrack MP3 files embedded into the archive"
+  ]
+}

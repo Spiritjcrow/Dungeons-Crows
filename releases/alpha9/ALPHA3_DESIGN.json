@@ -1,0 +1,25 @@
+{
+  "version": "0.3.0",
+  "codename": "InkMesh Neighborhood Fusion",
+  "core_requirements": [
+    "morphing reactive live environment",
+    "ink-like field reactions and persistent contact traces",
+    "material-dependent friction and contact mechanics",
+    "NPC-to-environment reaction propagation",
+    "XYZ movement with altitude foundation",
+    "area-of-interest world replication",
+    "deterministic peer snapshot merge",
+    "authoritative combat/inventory/quest state",
+    "renderer and transport independence",
+    "offline/LAN/community/MMO continuity ladder"
+  ],
+  "privacy_rule": "Physical-device proximity is optional and consented; fictional in-world proximity never implies physical device location access.",
+  "production_next": [
+    "move reactive field to GPU compute/WebGPU/Vulkan",
+    "authoritative shard server with interest management",
+    "WebRTC/LAN transport adapter",
+    "Unreal/Unity/SVFE 3D render adapters",
+    "crowd LOD and streamed-client mode",
+    "persistent world-sector database and replayable event journal"
+  ]
+}

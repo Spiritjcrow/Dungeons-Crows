@@ -1,0 +1,50 @@
+{
+  "migration_name": "Dungeons & Crows / Corvid Chronicles standalone migration",
+  "source_platform": "Base44",
+  "source_app_name": "Corvid Chronicles",
+  "source_app_id": "6911bd01e093ef762f9f2b3f",
+  "source_public_url": "https://corvid-dungeon-quest.base44.app",
+  "source_visibility_observed": "Public (no login)",
+  "direct_source_export_status": "Blocked by Base44 PREMIUM_REQUIRED / Builder-plan sandbox restriction",
+  "migration_strategy": "Reimplemented standalone from accessible app metadata, public description, entity schema, and user-approved project direction; no Base44 AI-builder invocation used.",
+  "known_original_entity_schemas": {
+    "GameSession": {
+      "title": "string",
+      "player_name": "string",
+      "player_archetype": [
+        "Scavenger",
+        "Oracle",
+        "Skyborn",
+        "Bonecaller",
+        "Nightwing"
+      ],
+      "player_stats": [
+        "vitality",
+        "wit",
+        "flight",
+        "feathers",
+        "shiny_trinkets"
+      ],
+      "current_location": "string",
+      "story_log": "array<{role: dm|player|system, content, ts}>",
+      "map_tiles": "array<{x,y,biome,label,discovered,intensity}>",
+      "turn_count": "number",
+      "status": [
+        "active",
+        "completed",
+        "archived"
+      ]
+    }
+  },
+  "alpha1_features": [
+    "GameSession-compatible campaign state",
+    "Five promoted archetype classes with abilities and starting equipment",
+    "Deterministic seeded d20-style resolution",
+    "Canonical DM/player/system event ledger",
+    "Procedural world tiles",
+    "LocalStorage persistence",
+    "Optional Web Speech API voice input",
+    "Crows Guide imported with Vite-supported ?raw syntax",
+    "No Base44 runtime dependency"
+  ]
+}

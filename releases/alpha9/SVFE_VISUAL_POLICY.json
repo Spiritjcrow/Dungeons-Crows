@@ -1,0 +1,47 @@
+{
+  "version": "svfe-visual-policy/1",
+  "canonical_reference": "docs/visual-reference/DungeonsAndCrows_VisualCanon_Alpha4_reference.png",
+  "reference_sha256": "ff92c659bc1044c2bf3ed64f01ea6079e6fe5f14db5b4fc60f79908710383e23",
+  "vr_required": false,
+  "flat_screen_primary": true,
+  "targets": [
+    "pc",
+    "console",
+    "android",
+    "ios",
+    "chromebook",
+    "browser",
+    "streamed-client"
+  ],
+  "camera_modes": [
+    "third-person",
+    "isometric-tactical",
+    "cinematic",
+    "aerial-flight"
+  ],
+  "fractal_phase": {
+    "role": "temporary enhancement",
+    "normal_gameplay_default_intensity": [
+      0.0,
+      0.2
+    ],
+    "event_intensity": [
+      0.2,
+      0.55
+    ],
+    "extreme_intensity": [
+      0.55,
+      0.82
+    ],
+    "dreambreak_max": 0.95,
+    "dreambreak_is_short_duration_only": true,
+    "distort_hud": false,
+    "distort_authoritative_physics": false,
+    "preserve_player_silhouette": true,
+    "preserve_enemy_telegraphs": true,
+    "preserve_loot_markers": true,
+    "preserve_objectives": true,
+    "center_clarity_anchor": true,
+    "reduced_motion_supported": true
+  }
+}

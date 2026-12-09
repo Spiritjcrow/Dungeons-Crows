@@ -1,0 +1,40 @@
+{
+  "version": "alpha6-fractal-phase",
+  "name": "Fractal Phase Engine",
+  "principle": "Extreme visual transformation without changing authoritative world physics or obscuring core navigation.",
+  "gpu_path": "WebGL2 framebuffer + full-screen fragment postprocess",
+  "effects": [
+    "kaleidoscopic angular folding",
+    "iterated fractal ink field",
+    "domain-warped scenery",
+    "spiral phase rotation",
+    "bounded chromatic separation",
+    "screen-center clarity anchor",
+    "smooth attack/release envelope",
+    "reduced-motion intensity cap"
+  ],
+  "preserved_authority": [
+    "collision geometry",
+    "combat hit tests",
+    "player/NPC coordinates",
+    "loot ownership",
+    "quest state",
+    "network replication"
+  ],
+  "event_hooks": [
+    "portal",
+    "boss",
+    "relic",
+    "world",
+    "corruption",
+    "manual"
+  ],
+  "visual_canon_policy": {
+    "baseline_must_remain": "approved medieval corvid concept image",
+    "effect_is": "temporary post-process enhancement",
+    "flat_screen_only_requirement": true,
+    "vr_dependency": false,
+    "hud_excluded_from_distortion": true,
+    "authoritative_world_unchanged": true
+  }
+}

@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import { createPeerAdvertisement, createWorldSnapshot, mergeWorldSnapshots, shouldFuse, electAuthority } from '../src/network/worldFusion.js';
+const a=createPeerAdvertisement({peerId:'a',worldId:'w',position:{x:10,y:10,z:0}});
+const b=createPeerAdvertisement({peerId:'b',worldId:'w',position:{x:50,y:10,z:0}});
+assert.equal(shouldFuse(a,b,100),true);
+assert.equal(electAuthority(['b','a']),'a');
+const s1=createWorldSnapshot({worldId:'w',authority:'a',entities:[{id:'p',revision:1,updatedAt:1,authority:'a',x:1}]});
+const s2=createWorldSnapshot({worldId:'w',authority:'b',entities:[{id:'p',revision:2,updatedAt:2,authority:'b',x:9},{id:'q',revision:1,updatedAt:2,authority:'b'}]});
+const merged=mergeWorldSnapshots(s1,s2);
+assert.equal(merged.entities.find(e=>e.id==='p').x,9);
+assert.equal(merged.entities.length,2);
+console.log('worldFusion.test.mjs: all tests passed');

@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import { createMergePlayer,createMergeZone,mergeParty,setSharedEnemy,damageSharedEnemy,distributeLoot,separateParty,setLootPolicy } from '../src/engine/masterMerge.js';
+const a=createMergePlayer({id:'a',name:'A',position:{x:0,y:0,z:0},privateMemory:['secret-a'],stats:{crowns:0}});
+const b=createMergePlayer({id:'b',name:'B',position:{x:20,y:0,z:0},privateMemory:['secret-b'],stats:{crowns:0}});
+let z=mergeParty(createMergeZone({lootPolicy:'equal_split'}),[a,b]);
+assert.equal(z.active,true); assert.deepEqual(z.members,['a','b']);
+z=setSharedEnemy(z,{id:'boss',hp:100}); z=damageSharedEnemy(z,{enemyId:'boss',amount:35,actorId:'a'}); assert.equal(z.sharedScene.enemies.boss.hp,65);
+let d=distributeLoot(z,[a,b],{id:'crowns-1',value:11}); assert.equal(d.players[0].stats.crowns+d.players[1].stats.crowns,11);
+z=setLootPolicy(d.zone,'round_robin'); d=distributeLoot(z,d.players,{id:'blade'}); assert.equal(d.awards.length,1);
+const sep=separateParty(d.zone,d.players); assert.equal(sep.zone.active,false); assert.deepEqual(sep.players[0].privateMemory,['secret-a']); assert.equal(sep.players[0].sharedHistory.length,1);
+console.log('masterMerge.test.mjs: passed');

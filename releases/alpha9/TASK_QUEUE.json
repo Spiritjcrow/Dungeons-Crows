@@ -1,0 +1,125 @@
+{
+  "queue": "Dungeons&Crows Sovereign Production Queue",
+  "policy": "External adapters remain optional. Every milestone must pass without Unreal, Unity, Base44, social APIs, or cloud-only services.",
+  "items": [
+    {
+      "id": "VIS-CANON-01",
+      "status": "locked",
+      "task": "Preserve approved medieval-corvid visual canon; fractal phase effects enhance but never replace baseline; flat-screen PC/console/mobile only"
+    },
+    {
+      "id": "A4-01",
+      "status": "done",
+      "task": "GPU InkMesh compute adapter with CPU fallback"
+    },
+    {
+      "id": "A4-02",
+      "status": "done",
+      "task": "Authoritative shard + AOI interest management + event journal"
+    },
+    {
+      "id": "A4-03",
+      "status": "done",
+      "task": "SVFE independent WebGL2 3D preview and altitude controller"
+    },
+    {
+      "id": "A5-HX",
+      "status": "done",
+      "task": "Original classic-dungeon expansion: interconnected hubs, persistent seals, asymmetric artifacts, dual essence, multipart class relics"
+    },
+    {
+      "id": "A6-FX1",
+      "status": "done",
+      "task": "GPU Fractal Phase Engine: kaleidoscopic folding, fractal ink domain warp, clarity anchors, phase-event controller"
+    },
+    {
+      "id": "A8-CH1",
+      "status": "done",
+      "task": "Intro -> credits -> title menu -> New Game -> three origins -> Chapter One Bell Beneath Black Rook -> rewards -> checkpoint/save -> chapter close"
+    },
+    {
+      "id": "A8-MM1",
+      "status": "done",
+      "task": "Deterministic Master Merge core: shared conductor, shared enemy HP/event ledger, loot policy primitives, separation summaries, private memory isolation; local simulator included"
+    },
+    {
+      "id": "A8-VOICE1",
+      "status": "partial",
+      "task": "Scene-aware Selma narration with browser TTS fallback; embedded ChatGPT Live/Sol voice remains external/runtime integration work"
+    },
+    {
+      "id": "A8-PORTABLE1",
+      "status": "done",
+      "task": "No-install portable HTML with working intro/menu/options/credits/setup/save/continue, canvas combat, Chapter One progression, Selma narration and local Master Merge simulation"
+    },
+    {
+      "id": "A5-01",
+      "status": "next",
+      "task": "dc-wfp/2 delta replication, WebRTC/LAN transport, reconnect/resume tokens"
+    },
+    {
+      "id": "A5-02",
+      "status": "queued",
+      "task": "Persistent sector database, snapshot compaction, deterministic journal replay"
+    },
+    {
+      "id": "A5-03",
+      "status": "queued",
+      "task": "Server-authoritative combat, loot, quest and anti-duplication validation"
+    },
+    {
+      "id": "A5-04",
+      "status": "queued",
+      "task": "GPU crowd instancing, terrain deformation and 3D InkMesh visualization"
+    },
+    {
+      "id": "A5-05",
+      "status": "queued",
+      "task": "Android native controller/streaming client and Vulkan adapter"
+    },
+    {
+      "id": "A5-HX2",
+      "status": "next",
+      "task": "Dynamic hub repopulation, multiplayer puzzle coordination, hidden destructible routes, and class-combo environmental reactions"
+    },
+    {
+      "id": "A6-FX2",
+      "status": "next",
+      "task": "Tie fractal phase events to boss transitions, portals, relic ultimates, corruption zones, synchronized MMO world events and audio-reactive phase choreography"
+    },
+    {
+      "id": "A9-MM-NET",
+      "status": "done",
+      "task": "Two independent authenticated HTTP clients, authoritative shared Warden encounter, private notes and separation; local network trial only"
+    },
+    {
+      "id": "A9-LOOT",
+      "status": "done",
+      "task": "Consent voting and four loot-policy trial cases, single award, replay rejection; one encounter only"
+    },
+    {
+      "id": "A9-PERSIST",
+      "status": "next",
+      "task": "Persistent player identity, database journal and transactional loot, reconnect/leave and multi-party regions"
+    },
+    {
+      "id": "A9-CAMPAIGN",
+      "status": "next",
+      "task": "Connect network trial to campaign state and real-time movement/combat, Selma party narration/audio; production multiplayer is not complete"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "A7-AUDIO-02",
+      "status": "partial",
+      "title": "Bind produced soundtrack stems to adaptive mixer and Master Merge shared conductor",
+      "acceptance": [
+        "crossfade real score stems from affect state",
+        "shared party scene owns authoritative music state",
+        "private Selma motif remains per-player",
+        "separation resumes individualized mix from shared event ledger"
+      ],
+      "note": "Affective mixer and fresh generated score candidates exist; binary MP3 export into the build is not yet completed."
+    }
+  ]
+}

@@ -1,0 +1,133 @@
+:root {
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  color: #e8edf2;
+  background: #0b0d10;
+}
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; }
+button, input, select, textarea { font: inherit; }
+button {
+  border: 0; border-radius: 12px; padding: .8rem 1rem;
+  background: #e8edf2; color: #0b0d10; font-weight: 700; cursor: pointer;
+}
+button.ghost { background: #1b2027; color: #e8edf2; }
+button.danger { background: #3a1c22; color: #ffdce3; }
+.shell { max-width: 1100px; margin: auto; padding: 24px; }
+header { display: flex; justify-content: space-between; gap: 20px; align-items: flex-start; margin-bottom: 22px; }
+h1 { margin: .15rem 0; font-size: clamp(2rem, 6vw, 4rem); }
+h2, h3 { margin-top: 0; }
+.eyebrow { text-transform: uppercase; letter-spacing: .16em; font-size: .75rem; opacity: .7; }
+.card { background: #12161b; border: 1px solid #242b34; border-radius: 18px; padding: 20px; margin-bottom: 18px; }
+.grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 18px; }
+.setup { max-width: 650px; }
+label { display: grid; gap: 8px; margin: 14px 0; }
+input, select, textarea {
+  width: 100%; background: #0b0d10; color: #e8edf2;
+  border: 1px solid #333c48; border-radius: 10px; padding: 12px;
+}
+textarea { resize: vertical; }
+.archetype { padding: 16px; background: #0e1115; border-radius: 12px; margin: 14px 0; }
+.stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.stats span { background: #0e1115; padding: 10px; border-radius: 10px; display: flex; justify-content: space-between; }
+.actionRow, .headerActions, .quick { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+.chip { background: #222932; color: #dfe7ef; padding: .55rem .75rem; font-size: .85rem; }
+.dpad { display: grid; grid-template-columns: repeat(3, 48px); gap: 5px; width: max-content; margin-top: 14px; }
+.dpad button:nth-child(1) { grid-column: 2; }
+.dpad button:nth-child(2) { grid-column: 1; grid-row: 2; }
+.dpad button:nth-child(3) { grid-column: 3; grid-row: 2; }
+.dpad button:nth-child(4) { grid-column: 2; grid-row: 3; }
+.storyLog { display: grid; gap: 10px; max-height: 420px; overflow: auto; }
+.entry { display: grid; grid-template-columns: 75px 1fr; gap: 10px; padding: 11px; border-radius: 10px; background: #0e1115; }
+.entry.dm { border-left: 3px solid #777; }
+.entry.player { border-left: 3px solid #aaa; }
+.entry.system { opacity: .7; }
+.guide { white-space: pre-wrap; background: #10151a; border: 1px solid #29323d; border-radius: 14px; padding: 18px; overflow: auto; }
+@media (max-width: 760px) {
+  .grid { grid-template-columns: 1fr; }
+  header { flex-direction: column; }
+}
+
+/* Alpha 2: dark loot-ARPG mechanics + massive medieval battlefield presentation. */
+.modeTabs { display:flex; gap:10px; flex-wrap:wrap; margin-bottom:18px; }
+.modeTabs button.active { background:#d8c3a0; color:#17130f; }
+.warfront { border-color:#4b4032; background:linear-gradient(180deg,#151310,#0f0d0b); }
+.warfrontHeader { display:flex; justify-content:space-between; align-items:flex-start; gap:16px; flex-wrap:wrap; }
+.battleCounters { display:flex; gap:8px; flex-wrap:wrap; }
+.battleCounters span { background:#211d18; border:1px solid #3a3128; padding:8px 10px; border-radius:8px; }
+.battleCanvas { width:100%; height:auto; aspect-ratio:15/8; border:1px solid #4b4032; border-radius:10px; background:#171411; display:block; margin-top:12px; }
+.healthbar { width:100%; height:12px; background:#241a18; border:1px solid #54352e; border-radius:999px; overflow:hidden; margin-top:8px; }
+.healthbar > div { height:100%; background:linear-gradient(90deg,#7d2424,#b64a39); transition:width .15s linear; }
+.battleReadout,.battleHelp { color:#b9ad9a; font-size:.88rem; margin-top:7px; }
+.battleActions { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
+.skillButton { background:#30261d; color:#efe3ca; border:1px solid #5d4936; }
+.skillButton:disabled { opacity:.45; cursor:not-allowed; }
+.battleMessage { margin-top:10px; min-height:1.4rem; color:#dccaa9; }
+.lootTray { margin-top:16px; display:grid; gap:8px; }
+.lootTray h3 { margin-bottom:0; }
+.lootItem { text-align:left; display:grid; gap:2px; background:#171512; color:#e8dfcf; border:1px solid #3b342b; }
+.lootItem span,.lootItem small { color:#a99d89; }
+.rarity-tempered { border-color:#6f7e78 !important; }
+.rarity-rare { border-color:#527ba3 !important; }
+.rarity-relic { border-color:#8d5c99 !important; }
+.rarity-mythic { border-color:#b48b43 !important; }
+.characterSheet { background:linear-gradient(180deg,#151310,#11100e); }
+.equipmentGrid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+.equipmentSlot { display:grid; gap:4px; background:#0d0c0b; border:1px solid #3a342c; border-radius:9px; padding:10px; text-transform:capitalize; }
+.equipmentSlot span { color:#b8ab96; }
+.inventoryList { display:grid; gap:7px; }
+.inventoryRow { display:grid; gap:2px; border-left:3px solid #665b4c; background:#0e0d0b; padding:9px 11px; }
+.inventoryRow span { color:#aa9c87; font-size:.86rem; }
+@media (max-width:760px){ .equipmentGrid{grid-template-columns:1fr;} .battleCanvas{aspect-ratio:4/3;} }
+
+
+/* Alpha 3: reactive environment + cross-device world-fusion prototype. */
+.reactiveRealm { border-color:#393b42; background:linear-gradient(180deg,#121316,#0d0e11); }
+.realmTelemetry { color:#b9b6b0; font-size:.88rem; margin-top:8px; font-variant-numeric:tabular-nums; }
+.capabilityStrip { display:flex; flex-wrap:wrap; gap:7px; margin-top:10px; }
+.capabilityStrip span { padding:6px 8px; border:1px solid #30343b; border-radius:999px; color:#aaaeb6; background:#101216; font-size:.78rem; }
+.mobileRealmControls{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:12px}.miniDpad{display:grid;grid-template-columns:repeat(3,44px);gap:5px}.miniDpad button,.altitudeControls button{min-height:44px}.miniDpad span{min-height:1px}.altitudeControls{display:flex;gap:8px;flex-wrap:wrap}
+
+
+/* Alpha 5: interconnected hub labyrinth + class-reactive artifacts. */
+.labyrinthSystems{border-color:#494137;background:linear-gradient(180deg,#151310,#0d0d0c)}
+.labyrinthHeader{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.muted{color:#aaa295}.essenceReadout{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.essenceReadout span{background:#0b0c0e;border:1px solid #373943;padding:8px 10px;border-radius:9px;min-width:95px;display:flex;justify-content:space-between;gap:10px}
+.hubLayout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(260px,.75fr);gap:14px;margin-top:14px}
+.hubMap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-content:start}
+.hubNode{min-height:74px;text-align:left;display:grid;gap:3px;background:#171512;color:#e8dfcf;border:1px solid #39332a}
+.hubNode.current{outline:2px solid #a38b63}.hubNode.cleared{border-color:#6d7557}.hubNode:disabled{opacity:.32;cursor:not-allowed}
+.hubNode small{color:#9f9689;text-transform:uppercase;letter-spacing:.08em}
+.labyrinthPanel{background:#0d0d0c;border:1px solid #342f28;border-radius:12px;padding:14px}
+.relicTrack{display:grid;gap:6px;margin:8px 0 12px}.relicTrack span{color:#777269}.relicTrack span.found{color:#d5c39e}
+.artifactGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.artifactCard{text-align:left;display:grid;gap:5px;background:#111215;color:#e7e2d7;border:1px solid #393c42}
+.artifactCard span,.artifactCard small{color:#aaaeb6}
+@media(max-width:760px){.hubLayout,.artifactGrid{grid-template-columns:1fr}.hubMap{grid-template-columns:1fr}}
+
+
+/* Alpha 6: Fractal Phase Engine controls. */
+.fractalRealm { border-color:#3d3349; }
+.fractalControls {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:10px;
+  margin:12px 0;
+}
+.fractalControls label {
+  background:#0d0e12;
+  border:1px solid #30323a;
+  border-radius:10px;
+  padding:10px;
+  margin:0;
+}
+.fractalControls small {
+  color:#a9a4b2;
+  text-align:right;
+}
+@media(max-width:760px){
+  .fractalControls{grid-template-columns:1fr}
+}
+
+/* Alpha 8: complete opening flow + Chapter One + Master Merge simulator. */
+.alpha8-intro,.alpha8-menu,.alpha8-screen{min-height:100vh;background:radial-gradient(circle at 50% 28%,#2b242a 0,#111214 38%,#070809 100%);color:#ece3d5;display:grid;place-items:center;padding:24px;text-align:center}.alpha8-intro{align-content:center;gap:20px}.alpha8-crowMark{font-size:4rem;transform:rotate(45deg);opacity:.85}.introLine{font-family:Georgia,serif;font-size:clamp(1.35rem,3vw,2.8rem);max-width:900px;animation:dcFade .9s ease}.introActions,.alpha8-buttonRow{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}.alpha8-menu{background:linear-gradient(180deg,rgba(7,8,9,.5),rgba(7,8,9,.94)),radial-gradient(circle at 60% 25%,#3b2a31,#111214 48%,#050607)}.alpha8-menuPanel,.alpha8-panel{width:min(640px,94vw);background:rgba(10,10,11,.86);border:1px solid #544b40;border-radius:18px;padding:26px;box-shadow:0 30px 90px rgba(0,0,0,.5);display:grid;gap:12px}.alpha8-menuPanel button{width:100%}.alpha8-panel.wide{width:min(1040px,96vw)}.alpha8-setupGrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;text-align:left}.originGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.originCard{min-height:180px;text-align:left;display:flex;flex-direction:column;gap:8px;background:#151311;color:#e8dfcf;border:1px solid #3e372f}.originCard span,.originCard small{color:#aea18f}.originCard.selected{outline:2px solid #c3a66f;background:#201b16}.alpha8-game{max-width:1380px}.alpha8-chapter{background:linear-gradient(180deg,#151310,#0c0d0e);border-color:#5a4c3a}.chapterHeader{display:flex;justify-content:space-between;gap:18px;align-items:center}.chapterProgress{height:9px;background:#211c18;border:1px solid #4e4236;border-radius:999px;overflow:hidden}.chapterProgress i{display:block;height:100%;background:linear-gradient(90deg,#75513d,#c4a46c);transition:width .4s ease}.selmaBox{border-left:3px solid #9d7fb4;background:#111017;padding:12px 14px;border-radius:8px}.selmaBox b{color:#cbb7d9}.rewardStrip{display:flex;gap:8px;flex-wrap:wrap}.rewardStrip span{padding:7px 9px;border:1px solid #4f4538;background:#16130f;border-radius:8px}.mergeBanner{padding:12px;border:1px solid #6a5480;background:#19131f;color:#d7c5e3;border-radius:10px;font-weight:800;letter-spacing:.05em}.alpha8-fixedBack{position:fixed;left:20px;bottom:20px}.tagline{color:#b9ad9b}.centered{align-content:center}@keyframes dcFade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}@media(max-width:760px){.originGrid,.alpha8-setupGrid{grid-template-columns:1fr}.alpha8-panel{padding:18px}.alpha8-intro,.alpha8-menu,.alpha8-screen{padding:12px}}

@@ -1,0 +1,28 @@
+{
+  "build": "DungeonsAndCrows_Alpha9_MasterMerge_NetworkTrial",
+  "version": "0.9.0",
+  "date": "2026-12-09",
+  "passed": {
+    "inherited_test_scripts": 13,
+    "new_test_scripts": 2,
+    "actual_loopback_http_two_authenticated_clients": true,
+    "four_loot_modes_in_engine_tests": true,
+    "replay_rejection_and_private_notes": true,
+    "proximity_separation_in_engine_tests": true
+  },
+  "not_verified": [
+    "browser runtime",
+    "physical LAN test",
+    "Vite production bundle",
+    "native packages"
+  ],
+  "not_implemented": [
+    "persistent accounts/database",
+    "multiple rooms",
+    "production TLS and hosting",
+    "live Sol voice",
+    "generated score file import",
+    "campaign-to-network state integration"
+  ],
+  "archive_parent_commit": "9ec16457f71971dd766cdb7aa09500cdabc892bd"
+}

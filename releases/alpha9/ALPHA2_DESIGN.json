@@ -1,0 +1,16 @@
+{
+  "version": "0.2.0",
+  "design": {
+    "mechanics": "dark loot-action RPG with real-time skills, randomized equipment, elites, officers, progression and procedural encounters",
+    "presentation": "original medieval mass-battle warfront with keeps, formations, siege-scale encounters and hero-vs-army combat",
+    "camera_targets": ["third_person_warfront", "tactical_isometric", "free_roam_flight"],
+    "ownership_rule": "SVFE core owns simulation state; render engines are replaceable adapters"
+  },
+  "combat": {
+    "enemy_ranks": ["soldier", "elite", "officer"],
+    "loot_rarities": ["common", "tempered", "rare", "relic", "mythic"],
+    "equipment_slots": ["weapon", "head", "body", "gloves", "boots", "charm"],
+    "level_rewards": { "stat_points": 5, "skill_points": 1 }
+  },
+  "copyright": "Original Dungeons & Crows implementation; no third-party proprietary game assets or source copied."
+}

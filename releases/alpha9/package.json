@@ -1,0 +1,21 @@
+{
+  "name": "dungeons-and-crows-alpha9-master-merge-network-trial",
+  "private": true,
+  "version": "0.9.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "test": "node tests/rules.test.mjs && node tests/combat.test.mjs && node tests/environment.test.mjs && node tests/worldFusion.test.mjs && node tests/gpuKernel.test.mjs && node tests/interest.test.mjs && node tests/shard.test.mjs && node tests/legacyMechanics.test.mjs && node tests/fractalPhase.test.mjs && node tests/affectiveScore.test.mjs && node tests/chapterOne.test.mjs && node tests/masterMerge.test.mjs && node tests/selmaConductor.test.mjs && node alpha9/trial.test.mjs && node alpha9/http.test.mjs",
+    "start:shard": "node server/shardServer.mjs",
+    "start:merge": "node alpha9/server.mjs"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.1",
+    "vite": "^5.4.8"
+  }
+}

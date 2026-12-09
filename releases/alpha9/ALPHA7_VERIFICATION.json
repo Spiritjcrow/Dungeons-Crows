@@ -1,0 +1,22 @@
+{
+  "build": "DungeonsAndCrows_Alpha7_AffectiveScore",
+  "version": "0.7.0",
+  "status": "source-integrated",
+  "verified": {
+    "affective_score_unit_tests": true,
+    "inherited_unit_tests": true,
+    "dialogue_affect_mapping": true,
+    "game_event_affect_mapping": true,
+    "reduced_stimulation_cap": true,
+    "reward_stinger_cooldown": true,
+    "react_audio_panel_integrated": true
+  },
+  "not_claimed": [
+    "native APK/IPA/DMG/EXE packaging",
+    "production soundtrack stems embedded in runtime",
+    "clinical or neurochemical effects",
+    "cross-device Master Merge audio synchronization completed"
+  ],
+  "test_command": "npm test",
+  "test_result": "all inherited suites plus affectiveScore.test.mjs passed"
+}

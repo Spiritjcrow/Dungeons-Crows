@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import { createChapterOneState, advanceChapterOne, CHAPTER_ONE_ACTIONS, chapterCompletionRatio } from '../src/engine/chapterOne.js';
+let s=createChapterOneState({playerName:'Tester',originId:'iron_mead_hall'});
+assert.equal(s.sceneId,'origin');
+for(const action of [CHAPTER_ONE_ACTIONS.COMPLETE_ORIGIN,CHAPTER_ONE_ACTIONS.REACH_BLACK_ROOK,CHAPTER_ONE_ACTIONS.ENTER_VAULTS,CHAPTER_ONE_ACTIONS.DEFEAT_WARDEN,CHAPTER_ONE_ACTIONS.STABILIZE_BELL,CHAPTER_ONE_ACTIONS.RETURN_TO_HUB,CHAPTER_ONE_ACTIONS.CLOSE_CHAPTER]) s=advanceChapterOne(s,action);
+assert.equal(s.status,'complete');
+assert.equal(chapterCompletionRatio(s),1);
+assert.ok(s.inventory.some(x=>x.id==='quest.black_rook_crest'));
+assert.ok(s.inventory.some(x=>x.id==='relic.bellbound_shard'));
+console.log('chapterOne.test.mjs: passed');

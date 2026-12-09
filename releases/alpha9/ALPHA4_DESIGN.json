@@ -1,0 +1,24 @@
+{
+  "version":"0.4.0",
+  "codename":"Sovereign Shard + GPU InkMesh",
+  "implemented":[
+    "WebGPU compute shader path for InkMesh diffusion/decay with CPU parity fallback",
+    "SVFE-independent WebGL2 3D renderer adapter",
+    "XYZ crow free-roam preview with altitude",
+    "authoritative Node shard server with validated sequenced movement input",
+    "area-of-interest entity snapshots",
+    "append-only JSONL event journal",
+    "browser shard client adapter",
+    "all existing Alpha3 world-fusion and reactive-world behavior retained"
+  ],
+  "continuity":"No Unreal, Unity, Base44, cloud provider, social platform, or proprietary MMO backend is required for this slice.",
+  "next_queue":[
+    "dc-wfp/2 binary/delta replication and WebRTC/LAN transport",
+    "persistent world-sector database with snapshot compaction and journal replay",
+    "server-authoritative combat/loot/quest validation",
+    "crowd LOD/instancing and GPU terrain deformation in SVFE 3D",
+    "native Vulkan renderer adapter and Android controller client",
+    "community shard discovery plus offline/LAN handoff",
+    "Unreal and Unity adapters only after sovereign path passes parity gates"
+  ]
+}

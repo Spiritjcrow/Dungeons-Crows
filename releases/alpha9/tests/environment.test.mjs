@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import { createReactiveField, depositReaction, sampleField, stepReactiveField, contactResponse } from '../src/engine/reactiveEnvironment.js';
+const f=createReactiveField({width:100,height:100,cellSize:10,seed:7});
+const before=sampleField(f,50,50).ink;
+const f2=depositReaction(f,{x:50,y:50,ink:.8,impulse:.5,radius:1});
+assert.ok(sampleField(f2,50,50).ink>before);
+const f3=stepReactiveField(f2,1/60);
+assert.ok(sampleField(f3,50,50).ink>0);
+const c=contactResponse(f3,50,50,10,0);
+assert.ok(c.friction>0&&c.friction<=1);
+console.log('environment.test.mjs: all tests passed');
