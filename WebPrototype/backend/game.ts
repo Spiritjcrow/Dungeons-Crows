@@ -249,7 +249,7 @@ export function migrateSessionState(input: GameSession): GameSession {
     return {
       ...member,
       maxHp,
-      hp: Math.min(maxHp, Math.max(0, member.hp ?? maxHp) + migrationHeal),
+      hp: member.hp === 0 ? 0 : Math.min(maxHp, Math.max(0, member.hp ?? maxHp) + migrationHeal),
       essence,
       maxEssence,
       cawforgeCoins,
@@ -260,9 +260,9 @@ export function migrateSessionState(input: GameSession): GameSession {
       flightReputation: Number.isFinite(member.flightReputation)
         ? Math.max(0, Math.floor(Number(member.flightReputation)))
         : 0,
-      isFlying: Boolean(member.isFlying),
+      isFlying: Boolean(member.isFlying) && member.hp > 0 && Boolean(member.wingsUnlocked) && flightPermit === 'licensed' && next.campaignStatus === 'active',
       currentFlightZoneId:
-        typeof member.currentFlightZoneId === 'string'
+        typeof member.currentFlightZoneId === 'string' && member.isFlying && member.hp > 0 && member.wingsUnlocked && flightPermit === 'licensed' && next.campaignStatus === 'active'
           ? member.currentFlightZoneId
           : '',
       airspaceViolations: Number.isFinite(member.airspaceViolations)
@@ -291,7 +291,7 @@ export function migrateSessionState(input: GameSession): GameSession {
     };
   }
 
-  if (next.chapter === 1 && next.enemy.hp <= 0 && next.altarOpened) {
+  if (next.campaignStatus === 'active' && next.chapter === 1 && next.enemy.hp <= 0 && next.altarOpened) {
     next.chapter = 2;
     next.enemy = enemyFor(2);
     next.ritualAttempts = 0;
@@ -722,6 +722,11 @@ export function resolveTurn(
       ').';
   }
 
+  if (actor.hp <= 0) {
+    actor.isFlying = false;
+    actor.currentFlightZoneId = '';
+  }
+
   next.turnNumber += 1;
 
   if (next.party.every(member => member.hp <= 0)) {
@@ -739,6 +744,13 @@ export function resolveTurn(
       nextLivingActor(next, actor.id);
     result =
       advanceCampaign(next, result);
+  }
+
+  if (next.campaignStatus !== 'active') {
+    for (const member of next.party) {
+      member.isFlying = false;
+      member.currentFlightZoneId = '';
+    }
   }
 
   next.log =
