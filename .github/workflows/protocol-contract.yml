@@ -16,6 +16,7 @@ on:
       - 'scripts/check_season1_meta_contract.py'
       - 'scripts/check_zero_cost_assets.py'
       - 'UnityProject/Assets/Crows/ThirdParty/CC0/**'
+      - 'scripts/check_rules_regression.sh'
       - '.github/workflows/protocol-contract.yml'
   push:
     branches:
@@ -29,6 +30,12 @@ on:
       - 'UnityProject/Assets/Crows/Tests/**'
       - 'scripts/check_protocol_contract.py'
       - 'scripts/check_unity_alpha4_contract.py'
+      - 'WebPrototype/src/**'
+      - 'WebPrototype/tests/**'
+      - 'scripts/check_rules_regression.sh'
+      - 'scripts/check_season1_meta_contract.py'
+      - 'scripts/check_zero_cost_assets.py'
+      - 'UnityProject/Assets/Crows/ThirdParty/CC0/**'
       - '.github/workflows/protocol-contract.yml'
 
 jobs:
@@ -45,3 +52,9 @@ jobs:
         run: python3 scripts/check_season1_meta_contract.py
       - name: Verify zero-cost CC0 asset integrity
         run: python3 scripts/check_zero_cost_assets.py
+      - name: Set up Node for rules regression
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run executable rules regression
+        run: bash scripts/check_rules_regression.sh
