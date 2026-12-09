@@ -229,7 +229,7 @@ export const handler = router({
           stored.session,
           String(data.actorId || ''),
           String(data.zoneId || ''),
-          Boolean(data.riskRestrictedEntry)
+          data.riskRestrictedEntry === true
         );
         await saveSession(stored.id, result.session);
         const connectionId = data.connectionId
