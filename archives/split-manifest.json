@@ -1,0 +1,38 @@
+[
+  {
+    "filename": "DungeonsAndCrows_Alpha6_2_Playtest.zip",
+    "parts": [
+      "DungeonsAndCrows_Alpha6_2_Playtest.zip.part00",
+      "DungeonsAndCrows_Alpha6_2_Playtest.zip.part01",
+      "DungeonsAndCrows_Alpha6_2_Playtest.zip.part02"
+    ],
+    "sha256": "19cd72abddd88b38f70f117cbcb4a577dad0fccbe9eb2648521908e097289a29"
+  },
+  {
+    "filename": "DungeonsAndCrows_Alpha6_2_PortableTester.zip",
+    "parts": [
+      "DungeonsAndCrows_Alpha6_2_PortableTester.zip.part00",
+      "DungeonsAndCrows_Alpha6_2_PortableTester.zip.part01",
+      "DungeonsAndCrows_Alpha6_2_PortableTester.zip.part02"
+    ],
+    "sha256": "e5a7581df007bfa6833242c6a2c66cb4cbca3b5688a919c52c8d4e1c2b4bb400"
+  },
+  {
+    "filename": "DungeonsAndCrows_Alpha7_AffectiveScore.zip",
+    "parts": [
+      "DungeonsAndCrows_Alpha7_AffectiveScore.zip.part00",
+      "DungeonsAndCrows_Alpha7_AffectiveScore.zip.part01",
+      "DungeonsAndCrows_Alpha7_AffectiveScore.zip.part02"
+    ],
+    "sha256": "d11b704839631080feb2bd21fe6d4cca6ee6a78eebd4fa4d901eb6e51aea79a8"
+  },
+  {
+    "filename": "DungeonsAndCrows_Alpha8_ChapterOne_MasterMerge.zip",
+    "parts": [
+      "DungeonsAndCrows_Alpha8_ChapterOne_MasterMerge.zip.part00",
+      "DungeonsAndCrows_Alpha8_ChapterOne_MasterMerge.zip.part01",
+      "DungeonsAndCrows_Alpha8_ChapterOne_MasterMerge.zip.part02"
+    ],
+    "sha256": "ceffad25acd38825934d9249599ac4590fb2e45ad35ab98c34ac7a77adb40920"
+  }
+]
