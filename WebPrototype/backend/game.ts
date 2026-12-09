@@ -125,10 +125,14 @@ function awardCoinsToLiving(session: GameSession, amount: number) {
 }
 
 function nextLivingActor(session: GameSession, currentActorId: string): string {
-  const living = session.party.filter(member => member.hp > 0);
-  if (living.length === 0) return '';
-  const index = living.findIndex(member => member.id === currentActorId);
-  return living[(index + 1 + living.length) % living.length].id;
+  const party = session.party;
+  if (party.length === 0) return '';
+  const index = party.findIndex(member => member.id === currentActorId);
+  for (let offset = 1; offset <= party.length; offset++) {
+    const member = party[(index + offset) % party.length];
+    if (member.hp > 0) return member.id;
+  }
+  return '';
 }
 
 function healBetweenChapters(session: GameSession) {
@@ -243,8 +247,15 @@ export function migrateSessionState(input: GameSession): GameSession {
     const equippedItemIds = Array.isArray(member.equippedItemIds)
       ? [...member.equippedItemIds]
       : ['starter-iron-feathers'];
-    const flightPermit =
-      member.flightPermit === 'licensed' ? 'licensed' : 'grounded';
+    const earnedLegacyWings = next.chapter >= 2 && (member.hp ?? maxHp) > 0;
+    const wingsUnlocked = typeof member.wingsUnlocked === 'boolean'
+      ? member.wingsUnlocked : earnedLegacyWings;
+    const flightPermit: FlightPermit =
+      member.flightPermit === 'licensed' || (member.flightPermit == null && wingsUnlocked)
+        ? 'licensed' : 'grounded';
+    const isFlying = Boolean(member.isFlying) && (member.hp ?? maxHp) > 0 &&
+      wingsUnlocked && flightPermit === 'licensed' && next.campaignStatus === 'active' &&
+      typeof member.currentFlightZoneId === 'string' && member.currentFlightZoneId.length > 0;
 
     return {
       ...member,
@@ -255,16 +266,13 @@ export function migrateSessionState(input: GameSession): GameSession {
       cawforgeCoins,
       ownedItemIds,
       equippedItemIds,
-      wingsUnlocked: Boolean(member.wingsUnlocked),
+      wingsUnlocked,
       flightPermit,
       flightReputation: Number.isFinite(member.flightReputation)
         ? Math.max(0, Math.floor(Number(member.flightReputation)))
-        : 0,
-      isFlying: Boolean(member.isFlying) && member.hp > 0 && Boolean(member.wingsUnlocked) && flightPermit === 'licensed' && next.campaignStatus === 'active',
-      currentFlightZoneId:
-        typeof member.currentFlightZoneId === 'string' && member.isFlying && member.hp > 0 && member.wingsUnlocked && flightPermit === 'licensed' && next.campaignStatus === 'active'
-          ? member.currentFlightZoneId
-          : '',
+        : wingsUnlocked ? (next.chapter >= 3 ? 40 : next.chapter >= 2 ? 25 : 0) : 0,
+      isFlying,
+      currentFlightZoneId: isFlying ? member.currentFlightZoneId : '',
       airspaceViolations: Number.isFinite(member.airspaceViolations)
         ? Math.max(0, Math.floor(Number(member.airspaceViolations)))
         : 0,
@@ -291,15 +299,17 @@ export function migrateSessionState(input: GameSession): GameSession {
     };
   }
 
-  if (next.campaignStatus === 'active' && next.chapter === 1 && next.enemy.hp <= 0 && next.altarOpened) {
-    next.chapter = 2;
-    next.enemy = enemyFor(2);
-    next.ritualAttempts = 0;
-  }
+  next.log = Array.isArray(next.log) ? next.log.slice(-40) : [];
 
-  next.log = Array.isArray(next.log)
-    ? next.log.slice(-40)
-    : [];
+  if (next.campaignStatus === 'active' && next.chapter === 1 && next.enemy.hp <= 0 && next.altarOpened) {
+    if (next.party.some(member => member.hp > 0)) {
+      advanceCampaign(next, '');
+    } else {
+      next.campaignStatus = 'defeat';
+      next.activeActorId = '';
+    }
+  }
+  next.log = next.log.slice(-40);
 
   return next;
 }
