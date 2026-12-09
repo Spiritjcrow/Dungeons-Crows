@@ -18,6 +18,7 @@ export type Combatant = {
   isFlying: boolean;
   currentFlightZoneId: string;
   airspaceViolations: number;
+  lastSystemBountyChapter?: number;
   defense: number;
   isEnemy: boolean;
   defendingUntilTurn?: number;
@@ -169,6 +170,11 @@ function advanceCampaign(session: GameSession, result: string): string {
     session.enemy = enemyFor(3);
     session.score += 250;
     awardCoinsToLiving(session, 50);
+    session.party.forEach(member => {
+      if (member.hp > 0 && member.wingsUnlocked) {
+        member.flightReputation = Math.max(member.flightReputation, 40);
+      }
+    });
     healBetweenChapters(session);
     session.activeActorId = session.party.find(member => member.hp > 0)?.id || '';
     session.log.push({
@@ -369,6 +375,15 @@ export function addPlayer(
     maxHp: 20,
     essence: 4,
     maxEssence: 4,
+    cawforgeCoins: 0,
+    ownedItemIds: ['starter-iron-feathers'],
+    equippedItemIds: ['starter-iron-feathers'],
+    wingsUnlocked: next.chapter >= 2,
+    flightPermit: next.chapter >= 2 ? 'licensed' : 'grounded',
+    flightReputation: next.chapter >= 3 ? 40 : next.chapter >= 2 ? 25 : 0,
+    isFlying: false,
+    currentFlightZoneId: '',
+    airspaceViolations: 0,
     defense: 10,
     isEnemy: false,
   });
@@ -398,6 +413,10 @@ export function resolveTurn(
       state: session,
       narrationSeed: '',
     };
+  }
+
+  if (intent.sessionId !== session.code || !['attack', 'defend', 'interact', 'invoke', 'speak'].includes(intent.actionType)) {
+    return { accepted: false, deterministicResult: 'Invalid Hunt or action.', diceRolls: [], state: session, narrationSeed: '' };
   }
 
   if (intent.actorId !== session.activeActorId) {
