@@ -225,6 +225,10 @@ export function equipStoreItem(
   const player = findPlayer(next, actorId);
   const item = findItem(itemId);
 
+  if (item.acquisition === 'premium-preview') {
+    throw new Error('Preview-only items cannot be equipped.');
+  }
+
   if (!player.ownedItemIds.includes(item.id)) {
     throw new Error('Own this item before equipping it.');
   }
