@@ -87,7 +87,9 @@ export function beginFlight(
   const player = findPlayer(next, actorId);
   const zone = findZone(zoneId);
 
+  if (next.campaignStatus !== 'active') throw new Error('This Hunt has ended.');
   if (player.hp <= 0) throw new Error('A fallen adventurer cannot fly.');
+  if (player.isFlying) throw new Error('Land before starting another flight.');
   if (!player.wingsUnlocked) {
     throw new Error('Functional wings have not been earned yet.');
   }
@@ -139,6 +141,7 @@ export function landFlight(
   const next = structuredClone(session);
   const player = findPlayer(next, actorId);
 
+  if (!player.isFlying) throw new Error('Adventurer is already grounded.');
   player.isFlying = false;
   player.currentFlightZoneId = '';
 
@@ -173,8 +176,12 @@ export function interceptRestrictedFlyer(
   if (interceptor.id === target.id) {
     throw new Error('An adventurer cannot intercept themselves.');
   }
-  if (!interceptor.wingsUnlocked || interceptor.flightPermit !== 'licensed') {
-    throw new Error('Interceptor lacks functional licensed flight.');
+  if (next.campaignStatus !== 'active' || next.chapter < 2) {
+    throw new Error('Interception contracts unlock in active Chapter II or later.');
+  }
+  if (interceptor.hp <= 0 || target.hp <= 0) throw new Error('Fallen adventurers cannot participate in interception.');
+  if (interceptor.isFlying && (!interceptor.wingsUnlocked || interceptor.flightPermit !== 'licensed' || interceptor.currentFlightZoneId !== target.currentFlightZoneId)) {
+    throw new Error('Airborne interceptor must be licensed and in the target zone.');
   }
   if (!target.isFlying || !target.currentFlightZoneId) {
     throw new Error('Target is not currently flying.');
@@ -197,10 +204,11 @@ export function interceptRestrictedFlyer(
     target.cawforgeCoins -= bounty;
     source = 'target';
   } else {
-    const salt =
-      interceptor.id.length * 97 +
-      target.id.length * 193 +
-      zone.id.length * 389;
+    if (target.lastSystemBountyChapter === next.chapter) {
+      throw new Error('This target has already generated a system-funded bounty this chapter.');
+    }
+    const salt = [...(interceptor.id + ':' + target.id + ':' + zone.id)].reduce((hash, char) => Math.imul(hash ^ char.charCodeAt(0), 16777619), 2166136261) >>> 0;
+    target.lastSystemBountyChapter = next.chapter;
     bounty = seededRange(
       next.seed,
       next.turnNumber,
