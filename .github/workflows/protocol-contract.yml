@@ -1,0 +1,60 @@
+name: Protocol Contract
+
+on:
+  pull_request:
+    paths:
+      - 'WebPrototype/backend/**'
+      - 'WebPrototype/src/**'
+      - 'WebPrototype/tests/**'
+      - 'UnityProject/Packages/**'
+      - 'UnityProject/ProjectSettings/ProjectVersion.txt'
+      - 'UnityProject/Assets/Crows/Scripts/**'
+      - 'UnityProject/Assets/Crows/Editor/**'
+      - 'UnityProject/Assets/Crows/Tests/**'
+      - 'scripts/check_protocol_contract.py'
+      - 'scripts/check_unity_alpha4_contract.py'
+      - 'scripts/check_season1_meta_contract.py'
+      - 'scripts/check_zero_cost_assets.py'
+      - 'UnityProject/Assets/Crows/ThirdParty/CC0/**'
+      - 'scripts/check_rules_regression.sh'
+      - '.github/workflows/protocol-contract.yml'
+  push:
+    branches:
+      - 'selma/**'
+    paths:
+      - 'WebPrototype/backend/**'
+      - 'UnityProject/Packages/**'
+      - 'UnityProject/ProjectSettings/ProjectVersion.txt'
+      - 'UnityProject/Assets/Crows/Scripts/**'
+      - 'UnityProject/Assets/Crows/Editor/**'
+      - 'UnityProject/Assets/Crows/Tests/**'
+      - 'scripts/check_protocol_contract.py'
+      - 'scripts/check_unity_alpha4_contract.py'
+      - 'WebPrototype/src/**'
+      - 'WebPrototype/tests/**'
+      - 'scripts/check_rules_regression.sh'
+      - 'scripts/check_season1_meta_contract.py'
+      - 'scripts/check_zero_cost_assets.py'
+      - 'UnityProject/Assets/Crows/ThirdParty/CC0/**'
+      - '.github/workflows/protocol-contract.yml'
+
+jobs:
+  protocol-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Verify web and Unity protocol match
+        run: python3 scripts/check_protocol_contract.py
+      - name: Verify Alpha 4 Unity static contract
+        run: python3 scripts/check_unity_alpha4_contract.py
+      - name: Verify Season 1 meta systems
+        run: python3 scripts/check_season1_meta_contract.py
+      - name: Verify zero-cost CC0 asset integrity
+        run: python3 scripts/check_zero_cost_assets.py
+      - name: Set up Node for rules regression
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run executable rules regression
+        run: bash scripts/check_rules_regression.sh

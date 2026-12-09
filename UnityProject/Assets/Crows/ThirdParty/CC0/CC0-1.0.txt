@@ -1,0 +1,5 @@
+Creative Commons CC0 1.0 Universal
+
+The assets identified as CC0 in ZERO_COST_ASSET_MANIFEST.md are used under Creative Commons CC0 1.0 Universal. Upstream source pages and source-repository audit records are preserved in the manifest.
+
+Reference: https://creativecommons.org/publicdomain/zero/1.0/
