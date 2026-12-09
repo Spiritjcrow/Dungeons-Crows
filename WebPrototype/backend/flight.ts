@@ -199,16 +199,15 @@ export function interceptRestrictedFlyer(
   let bounty = 0;
   let source: 'target' | 'system';
 
-  if (target.cawforgeCoins > 0) {
+  const previouslyRewarded = target.lastSystemBountyChapter === next.chapter;
+  if (previouslyRewarded) {
+    source = 'system';
+  } else if (target.cawforgeCoins > 0) {
     bounty = Math.min(500, target.cawforgeCoins);
     target.cawforgeCoins -= bounty;
     source = 'target';
   } else {
-    if (target.lastSystemBountyChapter === next.chapter) {
-      throw new Error('This target has already generated a system-funded bounty this chapter.');
-    }
     const salt = [...(interceptor.id + ':' + target.id + ':' + zone.id)].reduce((hash, char) => Math.imul(hash ^ char.charCodeAt(0), 16777619), 2166136261) >>> 0;
-    target.lastSystemBountyChapter = next.chapter;
     bounty = seededRange(
       next.seed,
       next.turnNumber,
@@ -219,8 +218,11 @@ export function interceptRestrictedFlyer(
     source = 'system';
   }
 
-  interceptor.cawforgeCoins += bounty;
-  interceptor.flightReputation += 5;
+  if (!previouslyRewarded) {
+    target.lastSystemBountyChapter = next.chapter;
+    interceptor.cawforgeCoins += bounty;
+    interceptor.flightReputation += 5;
+  }
 
   target.isFlying = false;
   target.currentFlightZoneId = '';
@@ -229,7 +231,9 @@ export function interceptRestrictedFlyer(
     turn: next.turnNumber,
     kind: 'system',
     text:
-      `${interceptor.name} lawfully intercepted ${target.name} in ${zone.name} and received ${bounty} Cawforge Coin (${source}-funded bounty).`,
+      previouslyRewarded
+        ? `${interceptor.name} lawfully grounded ${target.name}; chapter bounty already claimed.`
+        : `${interceptor.name} lawfully intercepted ${target.name} in ${zone.name} and received ${bounty} Cawforge Coin (${source}-funded bounty).`,
   });
   next.log = next.log.slice(-40);
 
@@ -238,7 +242,9 @@ export function interceptRestrictedFlyer(
     bounty,
     source,
     message:
-      `Interception confirmed. ${bounty} Cawforge Coin awarded from ${source === 'target' ? 'target funds' : 'the game-side fallback pool'}.`,
+      previouslyRewarded
+        ? 'Interception confirmed. This target’s chapter bounty was already claimed; no new reward.'
+        : `Interception confirmed. ${bounty} Cawforge Coin awarded from ${source === 'target' ? 'target funds' : 'the game-side fallback pool'}.`,
   };
 }
 
